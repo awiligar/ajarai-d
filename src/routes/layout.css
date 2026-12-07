@@ -1,0 +1,155 @@
+@import 'tailwindcss';
+@plugin 'daisyui';
+
+@theme {
+  --font-sans: "Roboto Serif", ui-sans-serif, system-ui, sans-serif;
+}
+
+@plugin "daisyui/theme" {
+  name: "light";
+  default: false;
+  prefersdark: false;
+  color-scheme: "light";
+  --color-base-100: oklch(100% 0 0);
+  --color-base-200: oklch(98% 0 0);
+  --color-base-300: oklch(95% 0 0);
+  --color-base-content: oklch(31.8% 0.001 17.2);
+  --color-primary: oklch(69.7% 0.118 37.5);
+  --color-primary-content: oklch(96.8% 0.012 37.4);
+  --color-secondary: oklch(69.4% 0.094 131.8);
+  --color-secondary-content: oklch(98.5% 0.013 130.8);
+  --color-accent: oklch(53.2% 0.258 269.4);
+  --color-accent-content: oklch(94.4% 0.023 280.6);
+  --color-neutral: oklch(14% 0.005 285.823);
+  --color-neutral-content: oklch(92% 0.004 286.32);
+  --color-info: oklch(51.3% 0.106 232.7);
+  --color-info-content: oklch(98.8% 0.001 286.4);
+  --color-success: oklch(76.6% 0.169 161.5);
+  --color-success-content: oklch(28.5% 0.059 165.6);
+  --color-warning: oklch(77% 0.174 64.1);
+  --color-warning-content: oklch(96.5% 0.023 78.2);
+  --color-error: oklch(50.1% 0.178 28.7);
+  --color-error-content: oklch(94.9% 0.021 24.8);
+  --radius-selector: 0.5rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "dark";
+  default: false;
+  prefersdark: false;
+  color-scheme: "dark";
+  --color-base-100: oklch(20.9% 0 0);
+  --color-base-200: oklch(22.2% 0 0);
+  --color-base-300: oklch(28.1% 0 0);
+  --color-base-content: oklch(95.2% 0 0);
+  --color-primary: oklch(82.7% 0.053 36.1);
+  --color-primary-content: oklch(33.3% 0.049 36.9);
+  --color-secondary: oklch(89.9% 0.055 131.1);
+  --color-secondary-content: oklch(39.5% 0.049 131.2);
+  --color-accent: oklch(72% 0.105 277.9);
+  --color-accent-content: oklch(24% 0.097 271.8);
+  --color-neutral: oklch(14% 0.005 285.823);
+  --color-neutral-content: oklch(98.8% 0.001 286.4);
+  --color-info: oklch(80% 0.084 223.8);
+  --color-info-content: oklch(31.9% 0.063 229.3);
+  --color-success: oklch(85.3% 0.108 170.8);
+  --color-success-content: oklch(36.9% 0.079 164);
+  --color-warning: oklch(86% 0.105 95.4);
+  --color-warning-content: oklch(36.5% 0.075 93.2);
+  --color-error: oklch(74.9% 0.1 22.8);
+  --color-error-content: oklch(27.9% 0.09 27.5);
+  --radius-selector: 0.5rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+.EasyMDEContainer .editor-toolbar {
+  background-color: var(--color-base-200);
+  border: 1px solid var(--color-base-300);
+  border-bottom: none;
+  border-radius: var(--radius-field) var(--radius-field) 0 0;
+  opacity: 1;
+}
+
+.EasyMDEContainer .editor-toolbar button {
+  color: var(--color-base-content);
+  border-radius: var(--radius-field);
+}
+
+.EasyMDEContainer .editor-toolbar button:hover,
+.EasyMDEContainer .editor-toolbar button.active {
+  background-color: var(--color-base-300);
+  border-color: transparent;
+}
+
+.EasyMDEContainer .editor-toolbar i.separator {
+  border-left-color: var(--color-base-300);
+  border-right-color: transparent;
+}
+
+.EasyMDEContainer .CodeMirror {
+  font-family: "JetBrains Mono", monospace !important;
+  background-color: var(--color-base-100);
+  color: var(--color-base-content);
+  border: 1px solid var(--color-base-300) !important;
+  border-radius: 0 0 var(--radius-field) var(--radius-field);
+}
+
+.EasyMDEContainer .CodeMirror-focused {
+  border-color: var(--color-base-300);
+  outline: 2px solid var(--color-base-300);
+  outline-offset: 1px;
+}
+
+.EasyMDEContainer .CodeMirror-cursor {
+  border-left-color: var(--color-base-content);
+}
+
+.EasyMDEContainer .CodeMirror-selected,
+.EasyMDEContainer .CodeMirror-focused .CodeMirror-selected {
+  background: color-mix(in oklab, var(--color-base-300) 25%, transparent);
+}
+
+.EasyMDEContainer .CodeMirror-placeholder {
+  color: color-mix(in oklab, var(--color-base-content) 50%, transparent) !important;
+}
+
+.EasyMDEContainer .cm-header,
+.EasyMDEContainer .cm-strong {
+  color: var(--color-base-content);
+}
+
+.EasyMDEContainer .cm-link,
+.EasyMDEContainer .cm-url {
+  color: var(--color-primary);
+}
+
+.EasyMDEContainer .cm-quote,
+.EasyMDEContainer .cm-comment {
+  color: color-mix(in oklab, var(--color-base-content) 70%, transparent);
+}
+
+.EasyMDEContainer .editor-preview,
+.EasyMDEContainer .editor-preview-side {
+  font-family: "JetBrains Mono", monospace !important;
+}
+
+.merriweather {
+  font-family: "Merriweather", Georgia, serif;
+}
+
+.jetbrains-mono {
+  font-family: "JetBrains Mono", monospace;
+}
