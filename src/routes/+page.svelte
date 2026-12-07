@@ -68,9 +68,12 @@
   </section>
 </main>
 <footer class="footer p-10">
-  <aside>
+  <aside class="flex gap-1">
     {#if showHealthCheck}
       <HealthCheck {checking} {status} {onCheck} />
+      <a class="btn btn-xs" href="https://api.ajarai.my.id/healthz" target="_blank" rel="noopener noreferrer" aria-describedby="open-in-new-tab">
+        <span>Wake server up</span>
+      </a>
     {/if}
   </aside>
 </footer>
