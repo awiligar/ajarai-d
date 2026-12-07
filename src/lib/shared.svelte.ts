@@ -104,6 +104,49 @@ export const app = $state<AppState>({
   tags: []
 })
 
+export const initialPlatform: App.Platform = {
+  id: '',
+  slug: '',
+  name: '',
+  alternate_name: '',
+  parent_company: '',
+  business_model: '',
+  logo_url: null,
+  website_url: '',
+  referral_url: null,
+  tagline: { 'id-ID': '', 'en-US': '' },
+  overview: { 'id-ID': '', 'en-US': '' },
+  rating: {
+    source: 'Trustpilot',
+    score: 4.5,
+    review_count: 1,
+    url: '',
+    as_of: ''
+  },
+  typical_pay: {
+    amount: 10,
+    currency: 'USD',
+    unit: 'task',
+    sample_size: 1,
+    as_of: ''
+  },
+  work_types: [],
+  status: 'draft',
+  is_featured: false,
+  sort_order: 10,
+  created_at: '',
+  updated_at: ''
+}
+
+export const initialWorkType: App.WorkType = {
+  code: '',
+  name: { 'id-ID': '', 'en-US': '' },
+  description: { 'id-ID': '', 'en-US': '' },
+  sort_order: 10,
+  created_at: '',
+  updated_at: ''
+}
+
 export const toaster = $state({
   toasts: [] as App.Toast[]
 })

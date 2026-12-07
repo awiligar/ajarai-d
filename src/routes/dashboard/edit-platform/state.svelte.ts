@@ -1,7 +1,8 @@
 import { fetchEditPlatform, fetchAddWorkType } from "#lib/fetchers/index.ts"
-import { addToast, app } from "#lib/shared.svelte.ts"
-import { generateCode, setModal, slugify } from "#lib/utils/index.ts"
+import { addToast, app, initialWorkType } from "#lib/shared.svelte.ts"
+import { generateCode, setModal } from "#lib/utils/index.ts"
 import { goto } from "$app/navigation"
+import { tick } from "svelte"
 
 export class EditPlatformPageState {
   selectedCodes = $state<string[]>([])
@@ -19,6 +20,11 @@ export class EditPlatformPageState {
     }
     this.selectedCodes = []
     setModal('modal_work_type', 'open')
+  }
+
+  onSetModalMode = () => {
+    app.workType = initialWorkType
+    this.modalMode = 'add'
   }
 
   onSelect = (code: string) => {
@@ -44,7 +50,8 @@ export class EditPlatformPageState {
     setModal('modal_work_type', 'close')
   }
 
-  onRemove = (code: string) => {
+  onRemove = (index: number, code: string) => {
+    if (index === 0) return
     this.setOfWorkTypes = this.setOfWorkTypes.filter((workType) => workType.code !== code)
   }
 
@@ -59,6 +66,7 @@ export class EditPlatformPageState {
 
   onSubmit = async () => {
     app.platform.work_types = this.setOfWorkTypes.map((workType) => workType.code)
+    await tick()
     const res = await fetchEditPlatform(app.platform)
     const toastMessage = !!res.error ? res.error : res.message
     addToast({ message: toastMessage })

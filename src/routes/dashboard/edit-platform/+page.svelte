@@ -17,6 +17,8 @@
     if (!app.workTypes.length) app.workTypes = workTypes
     pageState.setOfWorkTypes = pageState.initWorkTypes(app.platform.work_types, app.workTypes)
   })
+
+  $inspect(app.platform)
 </script>
 
 <svelte:head>
@@ -109,7 +111,7 @@
             <span>Saving...</span>
           </button>
         {:else}
-          <button class="btn" type="button" onclick={() => {}}>
+          <button class="btn" type="button" onclick={pageState.onSaveWorkType}>
             <span>Save</span>
           </button>
         {/if}
@@ -117,7 +119,7 @@
     {:else}
       <h3 class="text-lg font-bold">Work type</h3>
       <div class="mt-6 flex flex-wrap gap-1">
-        <button class="btn btn-dash btn-xs" onclick={() => (pageState.modalMode = 'add')}>
+        <button class="btn btn-dash btn-xs" onclick={pageState.onSetModalMode}>
           <span>+</span>
         </button>
         {#each app.workTypes as workType (workType.code)}
@@ -254,10 +256,15 @@
                 <button type="button" class="btn btn-dash btn-xs" onclick={pageState.openModal}>
                   <span>+</span>
                 </button>
-                {#each pageState.setOfWorkTypes as workType (workType.code)}
-                  <button class="btn btn-xs" type="button" onclick={() => pageState.onRemove(workType.code)}>
-                    <span>{workType.name['en-US']}</span>
-                    <span>—</span>
+                {#each pageState.setOfWorkTypes as workType, i (workType.code)}
+                  <button class="btn btn-soft btn-neutral btn-xs" type="button" onclick={() => pageState.onRemove(i, workType.code)}>
+                    {#if i === 0}
+                      <Lock class="h-[1em]" />
+                      <span>{workType.name['en-US']}</span>
+                    {:else}
+                      <span>{workType.name['en-US']}</span>
+                      <span>—</span>
+                    {/if}
                   </button>
                 {/each}
               </div>

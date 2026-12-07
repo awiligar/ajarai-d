@@ -26,7 +26,7 @@
 <div class="drawer lg:drawer-open">
   <input id="my-drawer-4" type="checkbox" class="drawer-toggle inline" />
   <div class="drawer-content">
-    <nav class="navbar sticky top-0 z-20 w-full border-b border-base-content/10 bg-base-100">
+    <nav class="navbar sticky top-0 z-20 w-full border-b border-base-content/10 bg-base-200">
       <label for="my-drawer-4" aria-label="open sidebar" class="drawer-button btn btn-square btn-ghost">
         <PanelLeftOpen class="h-4 w-4" />
       </label>

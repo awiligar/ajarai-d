@@ -45,9 +45,9 @@
                 </a>
               </div>
               <p class="line-clamp-3 text-sm">{platform.tagline['en-US']}</p>
-              <div class="flex flex-wrap">
+              <div class="flex flex-wrap gap-1">
                 {#each platform.work_types as workType}
-                  <div class="badge badge-soft badge-sm badge-info">
+                  <div class="badge badge-soft badge-xs badge-info">
                     <span class="first-letter:uppercase">{workType.replaceAll('_', ' ')}</span>
                   </div>
                 {/each}
