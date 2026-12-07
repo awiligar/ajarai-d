@@ -1,4 +1,6 @@
 <script lang="ts">
+  import Check from './icons/lucide/Check.svelte'
+
   let { checking, status, onCheck }: { checking: boolean; status: string; onCheck: () => void } = $props()
 </script>
 
@@ -10,6 +12,7 @@
 {:else}
   <button class="btn btn-xs" class:btn-success={status === 'ok'} onclick={onCheck}>
     {#if status === 'ok'}
+      <Check class="h-[1em]" />
       <span>Status was {status}</span>
     {:else}
       <span>Check health</span>

@@ -5,6 +5,7 @@
   import { onMount } from 'svelte'
   import type { PageData } from './$types'
   import { EditPlatformPageState } from './state.svelte'
+  import Save from '#icons/lucide/Save.svelte'
 
   let pageState = new EditPlatformPageState()
 
@@ -144,8 +145,11 @@
   <section class="hero">
     <div class="hero-content w-full max-w-3xl">
       <form class="card-body" onsubmit={pageState.onSubmit}>
-        <h1 class="card-title">Platform</h1>
         <fieldset class="fieldset">
+          <label for="platform_id" class="input mb-3 w-full">
+            <Lock class="inline-block h-[1em] w-[1em] opacity-50" />
+            <input class="text-base-content/60" type="text" id="platform_id" name="platform_id" readonly bind:value={app.platform.id} />
+          </label>
           <fieldset class="fieldset rounded-box border border-base-300 bg-base-100 p-4">
             <legend class="fieldset-legend">Basic information</legend>
             <label class="floating-label">
@@ -287,13 +291,20 @@
           </fieldset>
         </fieldset>
         <div class="card-actions justify-end">
+          <button class="btn btn-soft btn-error" type="button">
+            <Lock class="h-4 w-4 opacity-50" />
+            <span>Delete</span>
+          </button>
           {#if pageState.savingPlatform}
-            <button type="submit" class="btn">
+            <button type="submit" class="btn btn-neutral">
               <span class="loading loading-sm loading-spinner"></span>
               <span>Saving...</span>
             </button>
           {:else}
-            <button type="submit" class="btn">Save</button>
+            <button type="submit" class="btn btn-soft btn-neutral">
+              <Save class="h-4 w-4" />
+              <span>Save</span>
+            </button>
           {/if}
         </div>
       </form>

@@ -26,7 +26,7 @@
 
 <div class="toast toast-end toast-top z-30">
   {#each toaster.toasts as toast (toast.id)}
-    <div class="alert shadow">
+    <div class="alert">
       <span>{toast.message}</span>
     </div>
   {/each}

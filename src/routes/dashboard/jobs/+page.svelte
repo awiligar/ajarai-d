@@ -1,6 +1,5 @@
 <script lang="ts">
   import RelativeTime from '#lib/components/RelativeTime.svelte'
-  import { formatNumber } from '#lib/utils/index.ts'
   import type { PageData } from './$types'
 
   let { data }: { data: PageData } = $props()
@@ -14,18 +13,10 @@
   <title>AjarAI | Jobs</title>
 </svelte:head>
 
-<header class="navbar">
-  <div class="navbar-start"></div>
-  <div class="navbar-end">
-    <a class="btn" href="/dashboard/job">
-      <span>Add job</span>
-    </a>
-  </div>
-</header>
 <main>
   <section class="hero">
-    <div class="hero-content">
-      <div class="flex flex-wrap">
+    <div class="hero-content w-full max-w-5xl">
+      <div class="flex w-full flex-wrap">
         {#each jobs as job (job.id)}
           <div class="card max-w-xs border-1 border-base-300 bg-base-100">
             <div class="card-body">

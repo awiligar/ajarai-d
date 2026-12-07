@@ -15,18 +15,10 @@
   <title>AjarAI | Platforms</title>
 </svelte:head>
 
-<header class="navbar">
-  <div class="navbar-start"></div>
-  <div class="navbar-end">
-    <button class="btn" type="button" onclick={pageState.onAddPlatform}>
-      <span>Add platform</span>
-    </button>
-  </div>
-</header>
 <main>
   <section class="hero">
-    <div class="hero-content">
-      <div class="flex flex-wrap">
+    <div class="hero-content w-full max-w-5xl">
+      <div class="flex w-full flex-wrap">
         {#each platforms as platform (platform.id)}
           <div class="card max-w-xs border-1 border-base-300 bg-base-100">
             <div class="card-body">

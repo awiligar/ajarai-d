@@ -4,7 +4,8 @@
   import { onMount } from 'svelte'
   import { app } from '#lib/shared.svelte.ts'
   import { generateId, setModal, slugify } from '#lib/utils/index.ts'
-  import GripVertical from '#lib/components/icons/lucide/GripVertical.svelte'
+  import GripVertical from '#icons/lucide/GripVertical.svelte'
+  import Save from '#icons/lucide/Save.svelte'
   import type { PageData } from './$types'
   import { fetchAddJob, fetchAddTag } from '#lib/fetchers/index.ts'
   import type EasyMDE from 'easymde'
@@ -19,7 +20,6 @@
   let pageState = new JobPageState()
   let aboutId = $state.raw<EasyMDE>()
   let aboutEn = $state.raw<EasyMDE>()
-  let i18n = $state<App.I18n>({ 'id-ID': '', 'en-US': '' })
   let requirements = $state<Requirement[]>([])
   let modalMode = $state<'platform' | 'tag'>('platform')
   let selectedPlatform = $state<App.Platform>()
@@ -305,12 +305,13 @@
         </fieldset>
         <div class="card-actions justify-end">
           {#if savingJob}
-            <button class="btn" type="button">
+            <button class="btn btn-neutral" type="button">
               <span class="loading loading-sm loading-spinner"></span>
               <span>Saving...</span>
             </button>
           {:else}
-            <button type="submit" class="btn">
+            <button type="submit" class="btn btn-soft btn-neutral">
+              <Save class="h-4 w-4" />
               <span>Save</span>
             </button>
           {/if}

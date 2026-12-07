@@ -1,5 +1,5 @@
 import { generateId } from "./utils"
-import { createSubscriber } from 'svelte/reactivity';
+import { createSubscriber } from 'svelte/reactivity'
 
 /**
  * Reactive "now". Reading `clock.now` inside an effect/template/$derived
@@ -7,13 +7,13 @@ import { createSubscriber } from 'svelte/reactivity';
  */
 class Clock {
   #subscribe = createSubscriber((update) => {
-    const id = setInterval(update, 30_000); // refresh every 30s
-    return () => clearInterval(id);
-  });
+    const id = setInterval(update, 30_000)
+    return () => clearInterval(id)
+  })
 
   get now(): number {
-    this.#subscribe();
-    return Date.now();
+    this.#subscribe()
+    return Date.now()
   }
 }
 

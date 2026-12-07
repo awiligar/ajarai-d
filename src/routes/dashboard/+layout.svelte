@@ -10,8 +10,13 @@
   import PanelLeftOpen from '#lib/components/icons/lucide/PanelLeftOpen.svelte'
   import type { LayoutProps } from '../$types'
   import Toasts from '#lib/components/Toasts.svelte'
+  import NavBarActions from '#lib/components/NavBarActions.svelte'
+  import { DashboardPageState } from './state.svelte'
 
   let { children }: LayoutProps = $props()
+
+  let pageState = new DashboardPageState(),
+    lastPath = $derived(page.route.id?.split('/').at(-1))
 
   const getUser = async () => {
     if (!!app.user.email) return
@@ -27,13 +32,20 @@
   <input id="my-drawer-4" type="checkbox" class="drawer-toggle inline" />
   <div class="drawer-content">
     <nav class="navbar sticky top-0 z-20 w-full border-b border-base-content/10 bg-base-200">
-      <label for="my-drawer-4" aria-label="open sidebar" class="drawer-button btn btn-square btn-ghost">
-        <PanelLeftOpen class="h-4 w-4" />
-      </label>
-      <div class="btn btn-ghost">
-        <span class="first-letter:uppercase">
-          {page.route.id?.split('/').at(-1)?.replaceAll('-', ' ')}
-        </span>
+      <div class="flex-none">
+        <label for="my-drawer-4" aria-label="open sidebar" class="drawer-button btn btn-square btn-ghost">
+          <PanelLeftOpen class="h-4 w-4" />
+        </label>
+      </div>
+      <div class="flex-1">
+        <div class="btn btn-ghost">
+          <h1 class="text-xl first-letter:uppercase">
+            {lastPath!.replaceAll('-', ' ')}
+          </h1>
+        </div>
+      </div>
+      <div class="flex-none">
+        <NavBarActions navBarActions={pageState.getNavBarActions(lastPath!)} />
       </div>
     </nav>
     {@render children()}

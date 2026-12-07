@@ -1,6 +1,8 @@
 <script lang="ts">
   import FormMagicLink from '#lib/components/FormMagicLink.svelte'
   import HealthCheck from '#lib/components/HealthCheck.svelte'
+  import ExternalLink from '#lib/components/icons/lucide/ExternalLink.svelte'
+  import Mail from '#lib/components/icons/lucide/Mail.svelte'
   import { fetchHealth, fetchShowHealthCheck } from '#lib/fetchers/index.ts'
   import { app } from '#lib/shared.svelte.ts'
   import { onMount } from 'svelte'
@@ -50,9 +52,12 @@
       <div class="card w-full max-w-sm shrink-0 bg-base-100">
         {#if app.formSendLinkSubmitted}
           <div class="card-body">
-            <h2 class="card-title">Magic link sent to</h2>
+            <h2 class="merriweather card-title">Magic link sent to</h2>
             <fieldset class="fieldset rounded-box border border-base-300 bg-base-200 p-4">
-              <p class="label">{app.magicLinkSentTo}</p>
+              <label for="magic_link_email" class="input">
+                <Mail class="h-[1em] opacity-50" />
+                <input id="magic_link_email" name="magic_link_email" class="text-base-content/50" type="text" bind:value={app.magicLinkSentTo} readonly />
+              </label>
             </fieldset>
             <div class="card-actions justify-end">
               <button class="btn w-full" onclick={onResend}>
@@ -72,7 +77,8 @@
     {#if showHealthCheck}
       <HealthCheck {checking} {status} {onCheck} />
       <a class="btn btn-xs" href="https://api.ajarai.my.id/healthz" target="_blank" rel="noopener noreferrer" aria-describedby="open-in-new-tab">
-        <span>Wake server up</span>
+        <span>Wake the server up</span>
+        <ExternalLink class="h-[1em]" />
       </a>
     {/if}
   </aside>
