@@ -1,5 +1,9 @@
 export default {
   'en-US': {
+    academy: {
+      emptyDescription: 'Create your first academy article to get started.',
+      emptyTitle: 'No academy articles yet'
+    },
     addAcademyArticle: {
       placeholders: {
         description: 'Explore practical techniques for evaluating AI-generated answers. Learn to identify factual accuracy, relevance, clarity, completeness, and potential errors so you can confidently assess the quality of AI responses.',
@@ -46,6 +50,10 @@ export default {
     platforms: {
       emptyDescription: 'Add your first platform to get started.',
       emptyTitle: 'No platforms yet'
+    },
+    posts: {
+      emptyDescription: 'Create your first post to get started.',
+      emptyTitle: 'No posts yet'
     }
   },
   'id-ID': {
@@ -93,6 +101,10 @@ export default {
     platforms: {
       emptyDescription: 'Tambahkan platform pertama Anda untuk memulai.',
       emptyTitle: 'Belum ada platform'
+    },
+    posts: {
+      emptyDescription: 'Tambahkan tulisan pertama Anda untuk memulai.',
+      emptyTitle: 'Belum ada tulisan'
     }
   }
 }

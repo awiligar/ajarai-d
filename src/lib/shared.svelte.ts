@@ -37,6 +37,7 @@ type AppState = {
   tags: App.Tag[],
   article: App.Article,
   articles: App.Article[],
+  posts: App.Article[],
   check: App.AiVibeCheck,
   checks: App.AiVibeCheck[]
 }
@@ -113,6 +114,7 @@ export const app = $state<AppState>({
   },
   tags: [],
   articles: [],
+  posts: [],
   article: {
     id: '',
     type: '',

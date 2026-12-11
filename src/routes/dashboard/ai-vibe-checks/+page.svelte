@@ -22,9 +22,9 @@
 </svelte:head>
 
 <main>
-  <section class={`${!app.checks.length ? 'hero' : 'hero min-h-[calc(100vh-64px)]'}`}>
+  <section class={`${app.checks.length ? 'hero' : 'hero min-h-[calc(100vh-64px)]'}`}>
     <div class="hero-content w-full max-w-5xl">
-      {#if !app.checks.length}
+      {#if app.checks.length}
         <table class="table">
           <thead>
             <tr>

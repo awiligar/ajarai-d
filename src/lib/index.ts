@@ -201,3 +201,13 @@ export const publishAiVibeCheck = async (id: string, token: string): Promise<Api
   const res = await post(`${checks}/${id}/publish`, {}, token)
   return res
 }
+
+export const getAcademyArticles = async (token: string): Promise<ApiResponse<App.Article[]>> => {
+  const res = await get(`${articles}?kind=academy`, token)
+  return res
+}
+
+export const getArticles = async (token: string): Promise<ApiResponse<App.Article[]>> => {
+  const res = await get(`${articles}?kind=blog`, token)
+  return res
+}
