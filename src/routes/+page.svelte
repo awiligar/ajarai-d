@@ -3,34 +3,13 @@
   import HealthCheck from '#lib/components/HealthCheck.svelte'
   import ExternalLink from '#lib/components/icons/lucide/ExternalLink.svelte'
   import Mail from '#lib/components/icons/lucide/Mail.svelte'
-  import { fetchHealth, fetchShowHealthCheck } from '#lib/fetchers/index.ts'
   import { app, i18n } from '#lib/shared.svelte.ts'
   import { onMount } from 'svelte'
+  import { LandingPageState } from './state.svelte'
 
-  let showHealthCheck = $state(false)
-  let status = $state('')
-  let checking = $state(false)
+  let pageState = new LandingPageState()
 
-  const onResend = () => {
-    app.formSendLinkSubmitted = false
-    app.magicLinkSentTo = ''
-    app.sendingEmail = false
-  }
-
-  const onCheck = async () => {
-    if (status === '') {
-      checking = true
-      const res = await fetchHealth()
-      status = res.data!.status
-      checking = false
-    }
-  }
-
-  const shouldShowHealthCheck = async () => {
-    showHealthCheck = await fetchShowHealthCheck()
-  }
-
-  onMount(() => shouldShowHealthCheck())
+  onMount(() => pageState.shouldShowHealthCheck())
 </script>
 
 <svelte:head>
@@ -60,7 +39,7 @@
               </label>
             </fieldset>
             <div class="card-actions justify-end">
-              <button class="btn w-full" onclick={onResend}>
+              <button class="btn w-full" onclick={pageState.onResend}>
                 <span>{i18n('landing.resendMagicLinkLabel')}</span>
               </button>
             </div>
@@ -74,8 +53,8 @@
 </main>
 <footer class="footer p-10">
   <aside class="flex gap-1">
-    {#if showHealthCheck}
-      <HealthCheck {checking} {status} {onCheck} />
+    {#if pageState.showHealthCheck}
+      <HealthCheck checking={pageState.checking} status={pageState.status} onCheck={pageState.onCheck} />
       <a class="btn btn-xs" href="https://api.ajarai.my.id/healthz" target="_blank" rel="noopener noreferrer" aria-describedby="open-in-new-tab">
         <span>{i18n('landing.wakeServer')}</span>
         <ExternalLink class="h-[1em]" />

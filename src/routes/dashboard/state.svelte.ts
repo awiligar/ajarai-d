@@ -1,4 +1,18 @@
+import { fetchHealth } from "#lib/fetchers/index.ts"
+
 export class DashboardPageState {
+  status = $state('')
+  checking = $state(false)
+
+  onCheck = async () => {
+    if (this.status === '') {
+      this.checking = true
+      const res = await fetchHealth()
+      this.status = res.data!.status
+      this.checking = false
+    }
+  }
+
   getNavBarActions = (lastPath: string): string[] => {
     switch (lastPath) {
       case 'academy':
