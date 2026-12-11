@@ -47,6 +47,18 @@ export default {
       statusPrefix: 'Status:',
       wakeServer: 'Wake the server up'
     },
+    pageTitles: {
+      academy: 'Academy',
+      dashboard: 'Dashboard',
+      jobs: 'Jobs',
+      plans: 'Plans',
+      platforms: 'Platforms',
+      posts: 'Articles'
+    },
+    plans: {
+      emptyDescription: 'Add your first plans to get started.',
+      emptyTitle: 'No plans yet'
+    },
     platforms: {
       emptyDescription: 'Add your first platform to get started.',
       emptyTitle: 'No platforms yet'
@@ -98,13 +110,25 @@ export default {
       statusPrefix: 'Status:',
       wakeServer: 'Bangunkan server'
     },
+    pageTitles: {
+      academy: 'Akademi',
+      dashboard: 'Dasbor',
+      jobs: 'Pekerjaan',
+      plans: 'Paket',
+      platforms: 'Platform',
+      posts: 'Artikel'
+    },
+    plans: {
+      emptyDescription: 'Tambahkan paket pertama Anda untuk memulai.',
+      emptyTitle: 'Belum ada paket'
+    },
     platforms: {
       emptyDescription: 'Tambahkan platform pertama Anda untuk memulai.',
       emptyTitle: 'Belum ada platform'
     },
     posts: {
-      emptyDescription: 'Tambahkan tulisan pertama Anda untuk memulai.',
-      emptyTitle: 'Belum ada tulisan'
+      emptyDescription: 'Tambahkan artikel pertama Anda untuk memulai.',
+      emptyTitle: 'Belum ada artikel'
     }
   }
 }

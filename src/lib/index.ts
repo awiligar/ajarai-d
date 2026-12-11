@@ -101,7 +101,8 @@ const role = publicEnv.role,
   blog = publicEnv.blog,
   platforms = publicEnv.platforms,
   jobs = publicEnv.jobs,
-  tags = publicEnv.tags
+  tags = publicEnv.tags,
+  plans = publicEnv.plans
 
 export type ApiResponse<T> = App.ApiSuccess<T> | App.ApiError
 
@@ -209,5 +210,10 @@ export const getAcademyArticles = async (token: string): Promise<ApiResponse<App
 
 export const getArticles = async (token: string): Promise<ApiResponse<App.Article[]>> => {
   const res = await get(`${articles}?kind=blog`, token)
+  return res
+}
+
+export const getPlans = async (token: string): Promise<ApiResponse<App.Plan[]>> => {
+  const res = await get(plans, token)
   return res
 }

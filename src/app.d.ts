@@ -173,6 +173,14 @@ declare global {
       created_at: string
       updated_at: string
     }
+    interface Plan {
+      id: string
+      code: string
+      name: I18n
+      price_idr: number
+      duration_days: number
+      created_at: string
+    }
   }
 }
 

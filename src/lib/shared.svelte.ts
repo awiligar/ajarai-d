@@ -39,7 +39,8 @@ type AppState = {
   articles: App.Article[],
   posts: App.Article[],
   check: App.AiVibeCheck,
-  checks: App.AiVibeCheck[]
+  checks: App.AiVibeCheck[],
+  plans: App.Plan[]
 }
 
 export const app = $state<AppState>({
@@ -158,7 +159,8 @@ export const app = $state<AppState>({
     updated_at: '',
     created_at: ''
   },
-  checks: []
+  checks: [],
+  plans: []
 })
 
 export const initialPlatform: App.Platform = {

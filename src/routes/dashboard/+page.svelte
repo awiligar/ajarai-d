@@ -17,7 +17,7 @@
 </svelte:head>
 
 <main>
-  <section class="hero min-h-screen bg-base-200">
+  <section class="hero min-h-[calc(100vh-64px)]">
     <div class="hero-content">
       <div class="max-w-3xl text-center">
         <h1 class="merriweather text-3xl font-bold">{i18n('dashboard.heading')}</h1>
