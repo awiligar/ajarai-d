@@ -1,76 +1,23 @@
 <script lang="ts">
   import { onMount } from 'svelte'
-  import { goto } from '$app/navigation'
 
-  import { fetchAddPlatform, fetchAddWorkType } from '#lib/fetchers/index.ts'
   import { app } from '#lib/shared.svelte.ts'
-  import { generateCode, setModal, slugify } from '#lib/utils/index.ts'
   import ArrowLeft from '#icons/lucide/ArrowLeft.svelte'
+  import Save from '#icons/lucide/Save.svelte'
 
+  import { PlatformPageState } from './state.svelte'
   import type { PageData } from './$types'
 
-  let { data }: { data: PageData } = $props()
-  let selectedCodes = $state<string[]>([])
-  let setOfWorkTypes = $state<App.WorkType[]>([])
-  let slug = $derived(slugify(app.platform.name))
-  let modalMode = $state<'set' | 'add'>('set')
-  let code = $derived(generateCode(app.workType.name['en-US']))
-  let savingWorkType = $state(false)
-  let savingPlatform = $state(false)
-  let logoUrl = $derived(!!slug ? `${slug}.svg` : '')
+  let pageState = new PlatformPageState(),
+    { data }: { data: PageData } = $props()
 
   const obj = $derived(data as any),
     workTypes = $derived(obj.workTypes as App.WorkType[])
 
-  const openModal = () => {
-    if (app.workTypes.length) {
-      modalMode = 'set'
-    } else {
-      modalMode = 'add'
-    }
-    selectedCodes = []
-    setModal('modal_work_type', 'open')
-  }
-
-  const onSetWorkTypes = () => {
-    setOfWorkTypes = app.workTypes.filter((workType) => selectedCodes.includes(workType.code))
-    setModal('modal_work_type', 'close')
-  }
-
-  const onSelect = (code: string) => {
-    if (selectedCodes.includes(code)) {
-      selectedCodes = selectedCodes.filter((c) => c !== code)
-    } else {
-      selectedCodes = [...selectedCodes, code]
-    }
-  }
-
-  const onRemove = (code: string) => {
-    setOfWorkTypes = setOfWorkTypes.filter((workType) => workType.code !== code)
-  }
-
-  const onSubmit = async () => {
-    app.platform.slug = slug
-    app.platform.work_types = setOfWorkTypes.map((workType) => workType.code)
-    app.platform.logo_url = `https://ajarai.my.id/platforms/${logoUrl}`
-    await fetchAddPlatform(app.platform)
-    goto('/dashboard/platforms')
-  }
-
-  const onSaveWorkType = async () => {
-    savingWorkType = true
-    app.workType.code = code
-    const res = await fetchAddWorkType(app.workType)
-    const newWorkType = res.data
-    if (!app.workTypes.some((t) => t.code === newWorkType?.code)) app.workTypes.push(newWorkType!)
-    savingWorkType = false
-    modalMode = 'set'
-  }
-
   onMount(() => {
     app.platform.rating.as_of = new Date().toISOString().split('T')[0]
     app.platform.typical_pay.as_of = new Date().toISOString().split('T')[0]
-    if (workTypes.length) setOfWorkTypes = [workTypes[0]]
+    if (workTypes.length) pageState.setOfWorkTypes = [workTypes[0]]
     if (!app.workTypes.length) app.workTypes = workTypes
   })
 </script>
@@ -81,9 +28,9 @@
 
 <dialog id="modal_work_type" class="modal">
   <div class="modal-box">
-    {#if modalMode === 'add'}
+    {#if pageState.modalMode === 'add'}
       <header class="navbar">
-        <button class="btn btn-circle btn-sm" type="button" onclick={() => (modalMode = 'set')}>
+        <button class="btn btn-circle btn-sm" type="button" onclick={() => (pageState.modalMode = 'set')}>
           <ArrowLeft class="h-4 w-4" />
         </button>
         <h3 class="merriweather px-4 text-lg font-bold">Add work type</h3>
@@ -116,7 +63,19 @@
             </label>
           </fieldset>
           <label class="fieldset-label" for="generated_code">Generated code</label>
-          <input class="input w-full" id="generated_code" name="generated_code" type="text" placeholder="generated_code" autocomplete="off" readonly aria-readonly="true" aria-describedby="generated_code_hint" spellcheck="false" bind:value={code} />
+          <input
+            class="input w-full"
+            id="generated_code"
+            name="generated_code"
+            type="text"
+            placeholder="generated_code"
+            autocomplete="off"
+            readonly
+            aria-readonly="true"
+            aria-describedby="generated_code_hint"
+            spellcheck="false"
+            bind:value={pageState.code}
+          />
           <fieldset class="fieldset rounded-box border border-base-300 bg-base-200 p-4">
             <legend class="fieldset-legend">Description</legend>
             <label class="floating-label" for="description_id">
@@ -147,13 +106,13 @@
         <form method="dialog">
           <button class="btn">Close</button>
         </form>
-        {#if savingWorkType}
+        {#if pageState.savingWorkType}
           <button class="btn" type="button">
             <span class="loading loading-sm loading-spinner"></span>
             <span>Saving...</span>
           </button>
         {:else}
-          <button class="btn" type="button" onclick={onSaveWorkType}>
+          <button class="btn" type="button" onclick={pageState.onSaveWorkType}>
             <span>Save</span>
           </button>
         {/if}
@@ -161,12 +120,12 @@
     {:else}
       <h3 class="text-lg font-bold">Work type</h3>
       <div class="mt-6 flex flex-wrap gap-1">
-        <button class="btn btn-dash btn-xs" onclick={() => (modalMode = 'add')}>
+        <button class="btn btn-dash btn-xs" onclick={pageState.onSetModalMode}>
           <span>+</span>
         </button>
         {#each app.workTypes as workType (workType.code)}
-          {@const active = selectedCodes.includes(workType.code)}
-          <button class="btn btn-xs" class:btn-primary={active} onclick={() => onSelect(workType.code)}>
+          {@const active = pageState.selectedCodes.includes(workType.code)}
+          <button class="btn btn-xs" class:btn-primary={active} onclick={() => pageState.onSelect(workType.code)}>
             <span>{workType.name['en-US']}</span>
           </button>
         {/each}
@@ -175,7 +134,7 @@
         <form method="dialog">
           <button class="btn">Close</button>
         </form>
-        <button class="btn" type="button" onclick={onSetWorkTypes}>
+        <button class="btn" type="button" onclick={pageState.onSetWorkTypes}>
           <span>Set</span>
         </button>
       </div>
@@ -185,8 +144,7 @@
 <main>
   <section class="hero">
     <div class="hero-content w-full max-w-3xl">
-      <form class="card-body" onsubmit={onSubmit}>
-        <h1 class="card-title">Platform</h1>
+      <form class="card w-full" onsubmit={pageState.onSubmit}>
         <fieldset class="fieldset">
           <fieldset class="fieldset rounded-box border border-base-300 bg-base-100 p-4">
             <legend class="fieldset-legend">Basic information</legend>
@@ -195,7 +153,7 @@
               <input type="text" id="name" name="name" placeholder="Scale AI" class="input w-full" required autocomplete="organization" bind:value={app.platform.name} />
             </label>
             <label for="slug" class="label">Generated slug</label>
-            <input type="text" id="slug" name="slug" placeholder="scale-ai" class="input mb-3 w-full" readonly required bind:value={slug} />
+            <input type="text" id="slug" name="slug" placeholder="scale-ai" class="input mb-3 w-full" readonly required bind:value={pageState.slug} />
             <label class="floating-label">
               <span>Alternate name</span>
               <input type="text" id="alternate_name" name="alternate_name" placeholder="Scale" class="input w-full" bind:value={app.platform.alternate_name} />
@@ -203,7 +161,7 @@
             <label for="logo_url" class="label">Generated logo URL</label>
             <label class="input w-full">
               <span class="label hidden sm:flex">https://ajarai.my.id/platforms/</span>
-              <input type="text" id="logo_url" name="logo_url" readonly bind:value={logoUrl} />
+              <input type="text" id="logo_url" name="logo_url" readonly bind:value={pageState.logoUrl} />
             </label>
           </fieldset>
           <fieldset class="fieldset rounded-box border border-base-300 bg-base-100 p-4">
@@ -265,7 +223,7 @@
             <input class="input w-full" type="date" id="rating_as_of" name="rating_as_of" bind:value={app.platform.rating.as_of} />
           </fieldset>
           <fieldset class="fieldset rounded-box border border-base-300 bg-base-100 p-4">
-            <legend class="fieldset-legend">Typical Compensation</legend>
+            <legend class="fieldset-legend">Typical compensation</legend>
             <label class="floating-label mb-3">
               <span>Amount</span>
               <input type="number" id="typical_pay_amount" name="typical_pay_amount" class="input w-full" placeholder="60" min="0" step="any" bind:value={app.platform.typical_pay.amount} />
@@ -292,11 +250,11 @@
             <fieldset class="mb-3 fieldset rounded-box border border-base-300 bg-base-200 p-4">
               <legend class="fieldset-legend">Work type</legend>
               <div class="flex flex-wrap gap-1">
-                <button type="button" class="btn btn-dash btn-xs" onclick={openModal}>
+                <button type="button" class="btn btn-dash btn-xs" onclick={pageState.openModal}>
                   <span>+</span>
                 </button>
-                {#each setOfWorkTypes as workType (workType.code)}
-                  <button class="btn btn-xs" type="button" onclick={() => onRemove(workType.code)}>
+                {#each pageState.setOfWorkTypes as workType (workType.code)}
+                  <button class="btn btn-xs" type="button" onclick={() => pageState.onRemove(workType.code)}>
                     <span>{workType.name['en-US']}</span>
                     <span>—</span>
                   </button>
@@ -320,15 +278,20 @@
             </label>
           </fieldset>
         </fieldset>
-        <div class="card-actions justify-end">
-          {#if savingPlatform}
-            <button type="submit" class="btn">
-              <span class="loading loading-sm loading-spinner"></span>
-              <span>Saving...</span>
-            </button>
-          {:else}
-            <button type="submit" class="btn">Save</button>
-          {/if}
+        <div class="card-body">
+          <div class="card-actions justify-end">
+            {#if pageState.savingPlatform}
+              <button type="submit" class="btn btn-neutral">
+                <span class="loading loading-sm loading-spinner"></span>
+                <span>Saving...</span>
+              </button>
+            {:else}
+              <button type="submit" class="btn btn-soft btn-neutral">
+                <Save class="h-4 w-4" />
+                <span>Save</span>
+              </button>
+            {/if}
+          </div>
         </div>
       </form>
     </div>

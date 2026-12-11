@@ -100,6 +100,79 @@ declare global {
       created_at: string
       updated_at: string
     }
+    interface BaseBlock {
+      type: string
+      preview?: boolean
+      [key: string]: unknown
+    }
+    interface HeadingBlock extends BaseBlock {
+      type: 'heading'
+      text: I18n
+      level?: number
+    }
+    interface ParagraphBlock extends BaseBlock {
+      type: 'paragraph'
+      text: I18n
+    }
+    interface InteractiveContainerBlock extends BaseBlock {
+      type: 'interactive_container'
+      blocks: Block[]
+    }
+    interface ComparisonOption {
+      id: string
+      label: string
+      text: I18n
+    }
+    interface ComparisonBlock extends BaseBlock {
+      type: 'comparison'
+      correctAnswer: string
+      options: ComparisonOption[]
+    }
+    type KnownBlock = | HeadingBlock | ParagraphBlock | InteractiveContainerBlock | ComparisonBlock
+    type Block = KnownBlock | BaseBlock
+    interface Article {
+      id: string
+      type: string
+      schema_version: string
+      kind: string
+      slug: string
+      title: I18n
+      summary: I18n
+      description: I18n
+      cover_url: string | null
+      youtube_id: string | null
+      body_md: I18n
+      blocks: Block[]
+      estimated_minutes: number | null
+      tags: string[]
+      difficulty: string
+      show_progress: boolean | null
+      allow_interaction: boolean | null
+      excerpt: string | null
+      platform_id: string | null
+      status: string
+      is_featured: boolean | null
+      published_at: string
+      author_id: string
+      access: string
+      created_at: string
+      updated_at: string
+    }
+    interface AiVibeCheck {
+      id: string
+      slug: string
+      title: I18n
+      prompt: I18n
+      response_a: I18n
+      response_b: I18n
+      model_a: string
+      model_b: string
+      image_url: string | null
+      status: string
+      published_at: string | null
+      created_at: string
+      updated_at: string
+    }
   }
 }
 

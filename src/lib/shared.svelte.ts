@@ -1,3 +1,5 @@
+import { getEntry } from './i18n'
+import t9n from './i18n/i18n'
 import { generateId } from "./utils"
 import { createSubscriber } from 'svelte/reactivity'
 
@@ -20,6 +22,8 @@ class Clock {
 export const clock = new Clock()
 
 type AppState = {
+  theme: string
+  locale: string
   user: App.User
   formSendLinkSubmitted: boolean
   magicLinkSentTo: string
@@ -30,10 +34,16 @@ type AppState = {
   platform: App.Platform
   jobs: App.Job[]
   job: App.Job
-  tags: App.Tag[]
+  tags: App.Tag[],
+  article: App.Article,
+  articles: App.Article[],
+  check: App.AiVibeCheck,
+  checks: App.AiVibeCheck[]
 }
 
 export const app = $state<AppState>({
+  theme: 'light',
+  locale: 'en-US',
   user: { id: '', email: '' },
   formSendLinkSubmitted: false,
   magicLinkSentTo: '',
@@ -101,7 +111,52 @@ export const app = $state<AppState>({
     created_at: '',
     updated_at: ''
   },
-  tags: []
+  tags: [],
+  articles: [],
+  article: {
+    id: '',
+    type: '',
+    schema_version: '1.0',
+    kind: '',
+    slug: '',
+    title: { 'id-ID': '', 'en-US': '' },
+    summary: { 'id-ID': '', 'en-US': '' },
+    description: { 'id-ID': '', 'en-US': '' },
+    cover_url: '',
+    youtube_id: '',
+    body_md: { 'id-ID': '', 'en-US': '' },
+    blocks: [],
+    estimated_minutes: 0,
+    tags: [],
+    difficulty: '',
+    show_progress: false,
+    allow_interaction: false,
+    excerpt: '',
+    platform_id: '',
+    status: '',
+    is_featured: false,
+    published_at: '',
+    author_id: '',
+    access: '',
+    created_at: '',
+    updated_at: ''
+  },
+  check: {
+    id: '',
+    slug: '',
+    title: { 'id-ID': '', 'en-US': '' },
+    prompt: { 'id-ID': '', 'en-US': '' },
+    response_a: { 'id-ID': '', 'en-US': '' },
+    response_b: { 'id-ID': '', 'en-US': '' },
+    model_a: '',
+    model_b: '',
+    image_url: '',
+    status: '',
+    published_at: '',
+    updated_at: '',
+    created_at: ''
+  },
+  checks: []
 })
 
 export const initialPlatform: App.Platform = {
@@ -147,12 +202,86 @@ export const initialWorkType: App.WorkType = {
   updated_at: ''
 }
 
+export const initialArticle: App.Article = {
+  id: '',
+  type: '',
+  schema_version: '1.0',
+  kind: '',
+  slug: '',
+  title: { 'id-ID': '', 'en-US': '' },
+  summary: { 'id-ID': '', 'en-US': '' },
+  description: { 'id-ID': '', 'en-US': '' },
+  cover_url: '',
+  youtube_id: '',
+  body_md: { 'id-ID': '', 'en-US': '' },
+  blocks: [],
+  estimated_minutes: 0,
+  tags: [],
+  difficulty: '',
+  show_progress: false,
+  allow_interaction: false,
+  excerpt: '',
+  platform_id: '',
+  status: '',
+  is_featured: false,
+  published_at: '',
+  author_id: '',
+  access: '',
+  created_at: '',
+  updated_at: ''
+}
+
+export const initialBlocks: App.Block[] = [
+  {
+    type: 'paragraph',
+    text: {
+      'id-ID': 'Bandingkan setiap respons dengan instruksi dan bukti yang tersedia.',
+      'en-US': 'Compare each response with the instructions and available evidence.'
+    },
+    preview: true
+  },
+  {
+    type: 'heading',
+    level: 2,
+    text: { 'id-ID': 'Tujuan pembelajaran', 'en-US': 'Learning objectives' },
+    preview: true
+  }
+]
+
+export const initialAiVibeCheck = {
+  id: '',
+  slug: '',
+  title: { 'id-ID': '', 'en-US': '' },
+  prompt: { 'id-ID': '', 'en-US': '' },
+  response_a: { 'id-ID': '', 'en-US': '' },
+  response_b: { 'id-ID': '', 'en-US': '' },
+  model_a: '',
+  model_b: '',
+  image_url: '',
+  status: '',
+  published_at: '',
+  updated_at: '',
+  created_at: ''
+}
+
 export const toaster = $state({
   toasts: [] as App.Toast[]
 })
 
-export const addToast = ({ message = '', duration = 5000 }) => {
+export const addToast = ({ message = '', duration = 10000 }) => {
   const id = generateId()
   toaster.toasts.push({ id, message, duration, })
   return id
+}
+
+const localized = $derived.by(() => {
+  return t9n[app.locale as keyof typeof i18n]
+})
+
+const getI18n = $derived.by(() => {
+  return <Path extends string>(path: Path) => getEntry(path, localized)
+})
+
+export const i18n = <Path extends string>(path: Path) => {
+  return getI18n(path)
 }

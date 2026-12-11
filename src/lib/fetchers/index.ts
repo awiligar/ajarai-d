@@ -52,3 +52,13 @@ export const fetchAddJob = async (request: any): Promise<ApiResponse<App.Job>> =
   const res = await fetcher('add-job', request)
   return res as ApiResponse<App.Job>
 }
+
+export const fetchAddAiVibeCheck = async (request: any): Promise<ApiResponse<App.AiVibeCheck>> => {
+  const res = await fetcher('add-ai-vibe-check', request)
+  return res as ApiResponse<App.AiVibeCheck>
+}
+
+export const fetchPublishAiVibeCheck = async (request: any): Promise<ApiResponse<App.AiVibeCheck>> => {
+  const res = await fetcher('publish-ai-vibe-check', request)
+  return res as ApiResponse<App.AiVibeCheck>
+}

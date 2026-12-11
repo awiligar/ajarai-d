@@ -1,5 +1,6 @@
 <script lang="ts">
   import { toaster } from '#lib/shared.svelte.ts'
+  import Info from './icons/lucide/Info.svelte'
 
   let toastHistory = [] as App.Toast[]
 
@@ -24,10 +25,13 @@
   })
 </script>
 
-<div class="toast toast-end toast-top z-30">
+<div class="toast toast-center toast-bottom z-30">
   {#each toaster.toasts as toast (toast.id)}
     <div class="alert">
-      <span>{toast.message}</span>
+      <Info class="h-5 w-5" />
+      <span class="block first-letter:uppercase">
+        {toast.message.replaceAll('-', ' ')}
+      </span>
     </div>
   {/each}
 </div>

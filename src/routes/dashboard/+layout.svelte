@@ -12,6 +12,7 @@
   import Toasts from '#lib/components/Toasts.svelte'
   import NavBarActions from '#lib/components/NavBarActions.svelte'
   import { DashboardPageState } from './state.svelte'
+  import { getTitleFromLastPath } from '#lib/utils/index.ts'
 
   let { children }: LayoutProps = $props()
 
@@ -39,8 +40,8 @@
       </div>
       <div class="flex-1">
         <div class="btn btn-ghost">
-          <h1 class="text-xl first-letter:uppercase">
-            {lastPath!.replaceAll('-', ' ')}
+          <h1 class="merriweather line-clamp-1 block text-xl font-bold first-letter:uppercase">
+            {getTitleFromLastPath(lastPath!)}
           </h1>
         </div>
       </div>

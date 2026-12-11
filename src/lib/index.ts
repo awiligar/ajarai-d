@@ -1,5 +1,6 @@
 import { PRIVATE_API } from '$app/env/private'
 import { error } from '@sveltejs/kit'
+import { generatePseudonymPair } from './utils'
 
 export const getEnvVar = (data: string) => {
   try {
@@ -22,7 +23,7 @@ export const findAllByKey = (obj: Record<string, any>, keyToFind: string): any[]
 }
 
 const publicEnv = getEnvVar(PRIVATE_API),
-  healthChek = publicEnv.healthChek,
+  healthCheck = publicEnv.healthCheck,
   base = publicEnv.base,
   version = publicEnv.version
 
@@ -80,8 +81,8 @@ export function put(path: string, data?: unknown, token?: string): Promise<any> 
   return send({ method: 'PUT', path, data, token })
 }
 
-export const getHealthChek = (): boolean => {
-  return healthChek
+export const getHealthCheck = (): boolean => {
+  return healthCheck
 }
 
 // Paths
@@ -94,6 +95,10 @@ const role = publicEnv.role,
   me = publicEnv.me,
   logout = publicEnv.logout,
   workTypes = publicEnv.workTypes,
+  academy = publicEnv.academy,
+  checks = publicEnv.checks,
+  articles = publicEnv.articles,
+  blog = publicEnv.blog,
   platforms = publicEnv.platforms,
   jobs = publicEnv.jobs,
   tags = publicEnv.tags
@@ -174,5 +179,25 @@ export const addTag = async (tag: App.Tag, token: string): Promise<ApiResponse<A
 
 export const getTags = async (token: string): Promise<ApiResponse<App.Tag[]>> => {
   const res = await get(tags, token)
+  return res
+}
+
+export const getAiVibeChecks = async (token: string): Promise<ApiResponse<App.AiVibeCheck[]>> => {
+  const res = await get(checks, token)
+  return res
+}
+
+export const addAiVibeCheck = async (aiVibeCheck: App.AiVibeCheck, token: string): Promise<ApiResponse<App.AiVibeCheck>> => {
+  const { id, published_at, created_at, updated_at, image_url, status, ...aiVibeCheckRequest } = aiVibeCheck
+  const pseudonymPair = generatePseudonymPair()
+  const pseudonym_a = pseudonymPair.first
+  const pseudonym_b = pseudonymPair.second
+  const data = { pseudonym_a, pseudonym_b, ...(image_url ? { image_url } : {}), ...aiVibeCheckRequest }
+  const res = await post(checks, data, token)
+  return res
+}
+
+export const publishAiVibeCheck = async (id: string, token: string): Promise<ApiResponse<App.AiVibeCheck>> => {
+  const res = await post(`${checks}/${id}/publish`, {}, token)
   return res
 }

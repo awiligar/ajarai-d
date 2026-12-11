@@ -64,9 +64,9 @@ export class EditPlatformPageState {
     return workTypesToSet
   }
 
-  onSubmit = async () => {
+  onSubmit = async (event: SubmitEvent) => {
+    event.preventDefault()
     app.platform.work_types = this.setOfWorkTypes.map((workType) => workType.code)
-    await tick()
     const res = await fetchEditPlatform(app.platform)
     const toastMessage = !!res.error ? res.error : res.message
     addToast({ message: toastMessage })

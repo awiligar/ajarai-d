@@ -153,3 +153,21 @@
 .jetbrains-mono {
   font-family: "JetBrains Mono", monospace;
 }
+
+.academy-block-item .academy-block-header .academy-block-header-end {
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+
+.academy-block-item:hover .academy-block-header .academy-block-header-end {
+  opacity: 1;
+}
+
+.btn-icon-hover .icon {
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+
+.btn-icon-hover:hover .icon {
+  opacity: 0.6;
+}
