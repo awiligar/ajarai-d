@@ -19,6 +19,10 @@ export default {
         title: 'Enter review title'
       }
     },
+    aiVibeChecks: {
+      emptyDescription: 'Create your first AI vibe check to get started.',
+      emptyTitle: 'No AI vibe checks yet'
+    },
     dashboard: {
       heading: 'Nothing to see here yet',
       instruction: 'Select a menu from the sidebar to get started.'
@@ -61,6 +65,10 @@ export default {
         slug: 'Dibuat otomatis dari judul',
         title: 'Masukkan judul ulasan'
       }
+    },
+    aiVibeChecks: {
+      emptyDescription: 'Buat “AI vibe check” pertama Anda untuk memulai.',
+      emptyTitle: 'Belum ada “AI vibe checks”'
     },
     dashboard: {
       heading: 'Belum ada yang ditampilkan',

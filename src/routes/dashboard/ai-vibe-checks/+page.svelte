@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte'
-  import { app } from '#lib/shared.svelte.ts'
+  import { app, i18n } from '#lib/shared.svelte.ts'
   import EmptyState from '#lib/components/EmptyState.svelte'
   import RelativeTime from '#lib/components/RelativeTime.svelte'
   import type { PageData } from './$types'
@@ -22,9 +22,9 @@
 </svelte:head>
 
 <main>
-  <section class={`${checks.length ? 'hero' : 'hero min-h-[calc(100vh-64px)]'}`}>
+  <section class={`${!app.checks.length ? 'hero' : 'hero min-h-[calc(100vh-64px)]'}`}>
     <div class="hero-content w-full max-w-5xl">
-      {#if app.checks.length}
+      {#if !app.checks.length}
         <table class="table">
           <thead>
             <tr>
@@ -75,8 +75,8 @@
       {:else}
         <div class="text-center">
           <EmptyState class="inline-block" />
-          <h1 class="merriweather mt-10 text-2xl font-bold">Empty AI vibe checks heading</h1>
-          <p class="py-6 text-sm">Empty AI vibe checks messages</p>
+          <h1 class="merriweather mt-10 text-2xl font-bold">{i18n('aiVibeChecks.emptyTitle')}</h1>
+          <p class="py-6 text-sm">{i18n('aiVibeChecks.emptyDescription')}</p>
         </div>
       {/if}
     </div>

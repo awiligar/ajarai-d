@@ -1,7 +1,8 @@
 <script lang="ts">
   import EmptyState from '#lib/components/EmptyState.svelte'
   import RelativeTime from '#lib/components/RelativeTime.svelte'
-  import { i18n } from '#lib/shared.svelte.ts'
+  import { app, i18n } from '#lib/shared.svelte.ts'
+  import { onMount } from 'svelte'
   import type { PageData } from './$types'
 
   let { data }: { data: PageData } = $props()
@@ -9,6 +10,11 @@
   const obj = $derived(data as any),
     platforms = $derived(obj.platforms as App.Platform[]),
     jobs = $derived(obj.jobs as App.Job[])
+
+  onMount(() => {
+    app.platforms = platforms
+    app.jobs = jobs
+  })
 </script>
 
 <svelte:head>
@@ -16,11 +22,11 @@
 </svelte:head>
 
 <main>
-  <section class={`${jobs.length ? 'hero' : 'hero min-h-[calc(100vh-64px)]'}`}>
+  <section class={`${app.jobs.length ? 'hero' : 'hero min-h-[calc(100vh-64px)]'}`}>
     <div class="hero-content w-full max-w-5xl">
-      {#if jobs.length}
+      {#if app.jobs.length}
         <div class="flex w-full flex-wrap">
-          {#each jobs as job (job.id)}
+          {#each app.jobs as job (job.id)}
             <div class="card max-w-xs border-1 border-base-300 bg-base-100">
               <div class="card-body">
                 <header class="flex items-center justify-between gap-2">

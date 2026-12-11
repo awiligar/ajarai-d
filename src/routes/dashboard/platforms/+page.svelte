@@ -1,17 +1,21 @@
 <script lang="ts">
   import { formatNumber } from '#lib/utils/index.ts'
-  import { i18n } from '#lib/shared.svelte.ts'
+  import { app, i18n } from '#lib/shared.svelte.ts'
+  import { onMount } from 'svelte'
   import { PlatformsPageState } from './state.svelte'
   import type { PageData } from './$types'
   import EmptyState from '#lib/components/EmptyState.svelte'
 
   let pageState = new PlatformsPageState()
 
-  let { data }:
- { data: PageData } = $props()
+  let { data }: { data: PageData } = $props()
 
   const obj = $derived(data as any),
     platforms = $derived(obj.platforms as App.Platform[])
+
+  onMount(() => {
+    app.platforms = platforms
+  })
 </script>
 
 <svelte:head>
@@ -19,9 +23,9 @@
 </svelte:head>
 
 <main>
-  <section class={`${platforms.length ? 'hero' : 'hero min-h-[calc(100vh-64px)]'}`}>
+  <section class={`${app.platforms.length ? 'hero' : 'hero min-h-[calc(100vh-64px)]'}`}>
     <div class="hero-content w-full max-w-5xl">
-      {#if platforms.length}
+      {#if app.platforms.length}
         <div class="flex w-full flex-wrap gap-1">
           {#each platforms as platform (platform.id)}
             <div class="card max-w-xs border-1 border-base-300 bg-base-100">
