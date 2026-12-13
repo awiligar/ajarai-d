@@ -162,8 +162,9 @@ export const editPlatform = async (platform: App.Platform, token: string): Promi
 }
 
 export const addJob = async (job: App.Job, token: string): Promise<ApiResponse<App.Job>> => {
-  const { id, created_at, updated_at, ...jobRequest } = job
-  const res = await post(jobs, jobRequest, token)
+  const { id, created_at, updated_at, tags, ...jobRequest } = job
+  const data = { tags: tags.map((v) => v.slug), ...jobRequest }
+  const res = await post(jobs, data, token)
   return res
 }
 

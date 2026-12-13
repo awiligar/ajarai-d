@@ -12,7 +12,8 @@
     { data }: { data: PageData } = $props()
 
   const obj = $derived(data as any),
-    tags = $derived(obj.tags as App.Tag[])
+    tags = $derived(obj.tags as App.Tag[]),
+    checks = $derived(obj.checks as App.AiVibeCheck[])
 
   onMount(() => {
     app.tags = tags
@@ -72,18 +73,35 @@
       <div class="rounded-box border-1 border-base-300 bg-base-200">
         <ul class="menu w-full">
           {#each pageState.blockTypes as type (type.id)}
+            {@const blockName = type.type.startsWith('ai') ? 'AI vibe check' : type.type.replaceAll('_', ' ')}
             {#if !!pageState.interactiveContainerId && type.type === 'interactive_container'}
               <li class="hidden"></li>
             {:else}
               <li>
                 <button class="btn-icon-hover justify-between" type="button" onclick={() => pageState.onAddBlock(type.type)}>
                   <span class="block text-xs first-letter:uppercase">
-                    {type.type.replaceAll('_', ' ')}
+                    {blockName}
                   </span>
                   <ArrowUpLeft class="icon h-[1em]" />
                 </button>
               </li>
             {/if}
+          {/each}
+        </ul>
+      </div>
+    </div>
+  {:else if pageState.modalMode === 'ai-vibe-checks'}
+    <div class="modal-box">
+      <h3 class="merriweather mb-3 text-lg font-bold">Select AI vibe check</h3>
+      <div class="rounded-box border-1 border-base-300 bg-base-200">
+        <ul class="menu w-full">
+          {#each checks as check (check.id)}
+            <li>
+              <button class="btn-icon-hover justify-between" type="button" onclick={() => pageState.onSelectAiVibeCheck(check.id)}>
+                <span class="line-clamp-1 text-xs">{check.title['en-US']}</span>
+                <ArrowUpLeft class="icon h-[1em]" />
+              </button>
+            </li>
           {/each}
         </ul>
       </div>
@@ -377,6 +395,30 @@
                       <option value="A"><span>A</span></option>
                       <option value="B"><span>B</span></option>
                     </select>
+                  {:else if block.type === 'ai_vibe_check'}
+                    <div class="flex gap-1">
+                      {#if !!block.aiVibeCheckId}
+                        <label class="input input-xs" for={`${block.type}_${blockId}`}>
+                          <span class="label">ID</span>
+                          <input id={`${block.type}_${blockId}`} name={`${block.type}_${blockId}`} type="text" readonly bind:value={block.aiVibeCheckId} />
+                        </label>
+                      {:else}
+                        <select class="select select-xs" name={`${block.type}_${blockId}`} id={`${block.type}_${blockId}`} bind:value={block.selection}>
+                          {#each pageState.aiVibeCheckSelections as selection (selection.id)}
+                            <option value={selection.value}>{selection.value}</option>
+                          {/each}
+                        </select>
+                      {/if}
+                      <button class="btn btn-xs" type="button" onclick={() => pageState.onToggleSelectionMode(block)}>
+                        {#if !!block.aiVibeCheckId}
+                          <span>Selection</span>
+                        {:else}
+                          <span>Specific</span>
+                        {/if}
+                      </button>
+                    </div>
+                  {:else if block.type === 'accordion'}
+                    <div><span class="label">{block.type}</span></div>
                   {:else}
                     <div><span class="label">{block.type}</span></div>
                   {/if}

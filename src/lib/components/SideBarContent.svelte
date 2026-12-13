@@ -25,7 +25,7 @@
   {#each pages as page (page.id)}
     {@const title = page.slug === 'ai-vibe-checks' ? 'AI vibe checks' : i18n(`pageTitles.${page.slug}`)}
     <li>
-      <a class="is-drawer-close:tooltip is-drawer-close:tooltip-right" data-tip={page.slug} href={page.href}>
+      <a class="is-drawer-close:tooltip is-drawer-close:tooltip-right" data-tip={title} href={page.href}>
         {#if page.slug === 'dashboard'}
           <House class="h-4 w-4" />
         {:else if page.slug === 'platforms'}

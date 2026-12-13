@@ -11,7 +11,7 @@ export class PlatformPageState {
   code = $derived(generateCode(app.workType.name['en-US']))
   savingWorkType = $state(false)
   savingPlatform = $state(false)
-  logoUrl = $derived(!!this.slug ? `${this.slug}.svg` : '')
+  logoUrl = $state('')
 
   openModal = () => {
     if (app.workTypes.length) {

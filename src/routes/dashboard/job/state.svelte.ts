@@ -1,5 +1,5 @@
 import { goto } from '$app/navigation'
-import { app } from '#lib/shared.svelte.ts'
+import { addToast, app, initialPlatform, initialWorkType } from '#lib/shared.svelte.ts'
 import { fetchAddJob, fetchAddTag } from '#lib/fetchers/index.ts'
 import { generateId, setModal, slugify } from '#lib/utils/index.ts'
 
@@ -93,6 +93,11 @@ export class JobPageState {
     }
   }
 
+  onResetSelectedPlatform = () => {
+    this.selectedWorkType = initialWorkType
+    this.selectedPlatform = initialPlatform
+  }
+
   onSubmit = async (event: SubmitEvent) => {
     event.preventDefault()
     app.job.platform_id = this.selectedPlatform?.id ?? ''
@@ -109,7 +114,12 @@ export class JobPageState {
     if (app.job.pay_max < app.job.pay_min) {
       app.job.pay_max = app.job.pay_min
     }
-    await fetchAddJob(app.job)
+    const res = await fetchAddJob(app.job)
+    if (res.error) {
+      addToast({ message: res.error })
+    } else {
+      addToast({ message: res.message })
+    }
     goto('/dashboard/jobs')
   }
 }

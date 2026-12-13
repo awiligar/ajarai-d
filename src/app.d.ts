@@ -128,7 +128,17 @@ declare global {
       correctAnswer: string
       options: ComparisonOption[]
     }
-    type KnownBlock = | HeadingBlock | ParagraphBlock | InteractiveContainerBlock | ComparisonBlock
+    interface AiVibeCheckBlock extends BaseBlock {
+      type: 'ai_vibe_check'
+      selection?: 'least_voted' | 'mixed' | 'random'
+      aiVibeCheckId?: string
+    }
+    interface AccordionBlock extends BaseBlock {
+      type: 'accordion'
+      text: i18n
+      title: i18n
+    }
+    type KnownBlock = | HeadingBlock | ParagraphBlock | InteractiveContainerBlock | ComparisonBlock | AiVibeCheckBlock
     type Block = KnownBlock | BaseBlock
     interface Article {
       id: string

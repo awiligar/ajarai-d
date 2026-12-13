@@ -158,10 +158,10 @@
               <span>Alternate name</span>
               <input type="text" id="alternate_name" name="alternate_name" placeholder="Scale" class="input w-full" bind:value={app.platform.alternate_name} />
             </label>
-            <label for="logo_url" class="label">Generated logo URL</label>
+            <label for="logo_url" class="label">Logo URL</label>
             <label class="input w-full">
               <span class="label hidden sm:flex">https://ajarai.my.id/platforms/</span>
-              <input type="text" id="logo_url" name="logo_url" readonly bind:value={pageState.logoUrl} />
+              <input type="text" id="logo_url" name="logo_url" bind:value={pageState.logoUrl} />
             </label>
           </fieldset>
           <fieldset class="fieldset rounded-box border border-base-300 bg-base-100 p-4">

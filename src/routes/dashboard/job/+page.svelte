@@ -8,6 +8,7 @@
   import { app } from '#lib/shared.svelte.ts'
   import { setModal } from '#lib/utils/index.ts'
 
+  import ArrowLeft from '#icons/lucide/ArrowLeft.svelte'
   import GripVertical from '#icons/lucide/GripVertical.svelte'
   import Save from '#icons/lucide/Save.svelte'
 
@@ -49,16 +50,21 @@
 <dialog id="modal_job" class="modal">
   {#if pageState.modalMode === 'platform'}
     <div class="modal-box">
-      {#if !!pageState.selectedPlatform}
-        <h3 class="merriweather text-lg font-bold">Choose one work type</h3>
+      {#if !!pageState.selectedPlatform?.slug}
+        <header class="flex items-center gap-4">
+          <button type="button" class="btn btn-circle btn-sm" onclick={pageState.onResetSelectedPlatform}>
+            <ArrowLeft class="h-4 w-4" />
+          </button>
+          <h3 class="merriweather text-lg font-bold">Choose one work type</h3>
+        </header>
       {:else}
         <h3 class="merriweather text-lg font-bold">Add job to platform</h3>
       {/if}
-      <div class="rounded-box border-1 border-base-300 bg-base-200">
+      <div class="mt-3 rounded-box border-1 border-base-300 bg-base-200">
         <ul class="menu w-full">
           {#each platforms as platform (platform.id)}
             {@const active = pageState.selectedPlatform?.id == platform.id}
-            <li>
+            <li class={`${!!pageState.selectedPlatform?.id ? `${active ? 'flex' : 'hidden'}` : 'flex'}`}>
               <button class:menu-active={active} onclick={() => (pageState.selectedPlatform = platform)}>
                 <span>{platform.name}</span>
               </button>
@@ -92,7 +98,7 @@
         </label>
         <label class="floating-label">
           <span>en-US</span>
-          <input type="text" id="job_tag_id" name="job_tag_id" class="input w-full" placeholder="No degree" bind:value={pageState.tag.name['en-US']} />
+          <input type="text" id="job_tag_en" name="job_tag_en" class="input w-full" placeholder="No degree" bind:value={pageState.tag.name['en-US']} />
         </label>
         <label class="fieldset-label" for="generated_job_slug">Generated tag slug</label>
         <input class="input w-full" id="generated_tag_slug" name="generated_tag_slug" type="text" placeholder="no-degree" autocomplete="off" readonly aria-readonly="true" spellcheck="false" bind:value={pageState.tagSlug} />
